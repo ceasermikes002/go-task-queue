@@ -1,0 +1,20 @@
+version: '3.9'
+services:
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  api:
+    image: yourname/go-task-queue
+    command: ["./server"]
+    ports:
+      - "8080:8080"
+    depends_on:
+      - redis
+
+  worker:
+    image: yourname/go-task-queue
+    command: ["./worker"]
+    depends_on:
+      - redis
