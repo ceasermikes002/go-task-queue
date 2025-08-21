@@ -14,7 +14,7 @@ import (
 
 
 var (
-   q = queue.NewRedisQueue("localhost:6379")
+   q = queue.NewRedisQueue("redis:6379")
    jobsEnqueued = prometheus.NewCounter(
 	   prometheus.CounterOpts{
 		   Name: "jobs_enqueued_total",
